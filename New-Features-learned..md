@@ -78,3 +78,22 @@ Another is where we return Optional and transform the type of the Optional to de
                 .orElse(null);
     }
 ```
+
+### @ExceptionHandler
+
+This below code is a example of adding and self customising exception. Whenever MethodArgumentNotValidException is being thrown, this method will be invoked.
+
+```java
+    public ResponseEntity<?> handleMethodArgumentNotValidException(
+            MethodArgumentNotValidException exp
+    ) {
+        var errors = new HashMap<String, String>();
+        exp.getBindingResult().getAllErrors()
+                .forEach(error -> {
+                    var fieldName = ((FieldError) error).getField();
+                    var errorMessage = error.getDefaultMessage();
+                    errors.put(fieldName, errorMessage);
+                });
+        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+    }
+```
